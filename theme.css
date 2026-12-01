@@ -1015,3 +1015,173 @@ html body #affiliations .profile{display:flex;align-items:center}
 @media (min-width:901px) and (max-width:1180px){html body #affiliations .pf-links{gap:.4rem}html body #affiliations .pf-links a{width:auto;min-width:56px;padding:.65rem .55rem .55rem;font-size:.7rem}}
 html body #affiliations .pf-links{flex-shrink:0}
 html body #affiliations .pf-text{min-width:0}
+/* Fix (iOS Safari): flatten year groups so cards never overlap */
+@media (max-width:900px){
+  html body #updates .tl2-list ol{display:contents!important}
+  html body #updates .tl2-list ol::before{display:none!important}
+  html body #updates .tl2-list li{flex:none!important;width:clamp(190px,58vw,260px)}
+  html body #updates .tl2-list li::after{content:"";position:absolute;left:0;right:-.7rem;top:12px;height:3px;background:var(--c-mist);z-index:-1}
+  html body #updates .tl2-list h3{flex:none!important;align-self:flex-start;margin-top:0!important;position:relative}
+  html body #updates .tl2-list h3::before{content:"";position:absolute;left:-.7rem;right:-.7rem;top:12px;height:3px;background:var(--c-mist);z-index:-1}
+  html body #updates .tl2-list{isolation:isolate}
+  html body #updates .tl2-list li:last-child::after{right:0}
+}
+/* Phone/tablet Update: fishbone (ก้างปลา) timeline — central spine, events alternate left/right */
+@media (max-width:900px){
+  html body #updates .tl2-list.fishbone{display:block!important;overflow:visible!important;margin:0!important;padding:.4rem 0 0!important;position:relative;isolation:isolate}
+  html body #updates .fishbone ol{display:flex!important;flex-direction:column;list-style:none;margin:0;padding:0!important;border:0!important;position:relative;gap:0}
+  html body #updates .fishbone ol::before{content:"";display:block!important;position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--c-mist);border-radius:2px;z-index:-1}
+  html body #updates .fishbone li{display:block!important;width:calc(50% - 20px);padding:0!important;position:relative;flex:none!important;scroll-snap-align:none}
+  html body #updates .fishbone li::before,html body #updates .fishbone li::after{content:none}
+  html body #updates .fishbone li.ev+li.ev{margin-top:-34px}
+  html body #updates .fishbone li.l{align-self:flex-start;text-align:right}
+  html body #updates .fishbone li.r{align-self:flex-end}
+  html body #updates .fishbone .card{background:var(--c-tint,#eef2fa);border-radius:12px;padding:.55rem .7rem;font-size:.84rem;line-height:1.35}
+  html body #updates .fishbone .card time{display:block;font-weight:800;color:var(--c-blue);font-size:.78rem;padding:0;margin-bottom:.1rem}
+  html body #updates .fishbone .card strong{display:block;color:var(--c-charcoal);font-size:.9rem;margin:0 0 .1rem}
+  html body #updates .fishbone .card span{font-size:.8rem}
+  /* bone + dot */
+  html body #updates .fishbone li.ev::after{content:"";position:absolute;top:1.05rem;width:20px;height:2px;background:var(--c-blue)}
+  html body #updates .fishbone li.l::after{right:-20px;transform-origin:left center;transform:rotate(-14deg)}
+  html body #updates .fishbone li.r::after{left:-20px;transform-origin:right center;transform:rotate(14deg)}
+  html body #updates .fishbone li.ev::before{content:"";position:absolute;top:calc(1.05rem + 1px);width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--c-blue);box-sizing:border-box;transform:translateY(-50%)}
+  html body #updates .fishbone li.l::before{right:-25.5px}
+  html body #updates .fishbone li.r::before{left:-25.5px}
+  html body #updates .fishbone li.yr{align-self:center;width:auto;margin:.5rem 0 .6rem}
+  html body #updates .fishbone li.yr span{display:inline-block;background:var(--c-deep);color:#fff;font-weight:800;font-size:.85rem;padding:.15rem .8rem;border-radius:999px}
+  html body #updates .fishbone li.yr:not(:first-child) span{background:var(--c-blue)}
+  html body #updates .fishbone li.yr+li.ev+li.ev{margin-top:-34px}
+}
+@media (max-width:900px){
+  html body #updates .tl2-list.fishbone ol{display:flex!important}
+  html body #updates .tl2-list.fishbone ol::before{display:block!important;content:""!important;position:absolute!important;left:50%!important;right:auto!important;top:0!important;bottom:0!important;width:3px!important;height:auto!important;margin-left:-1.5px;background:var(--c-mist)!important;z-index:0!important}
+  html body #updates .tl2-list.fishbone li{z-index:1;width:calc(50% - 22px)!important}
+  html body #updates .tl2-list.fishbone li.yr{width:auto!important}
+  html body #updates .tl2-list.fishbone li.ev::after{content:""!important;position:absolute!important;top:1.05rem!important;width:22px!important;height:2px!important;background:var(--c-blue)!important;z-index:-1!important;bottom:auto!important}
+  html body #updates .tl2-list.fishbone li.l::after{left:100%!important;right:auto!important;transform-origin:left center;transform:rotate(-16deg)}
+  html body #updates .tl2-list.fishbone li.r::after{right:100%!important;left:auto!important;transform-origin:right center;transform:rotate(16deg)}
+  html body #updates .tl2-list.fishbone li.ev::before{content:""!important;position:absolute!important;width:12px!important;height:12px!important;border-radius:50%;background:#fff!important;border:3px solid var(--c-blue)!important;box-sizing:border-box;z-index:2}
+  html body #updates .tl2-list.fishbone li.l::before{left:calc(100% + 16px)!important;right:auto!important;top:calc(1.05rem - 11px)!important}
+  html body #updates .tl2-list.fishbone li.r::before{right:calc(100% + 16px)!important;left:auto!important;top:calc(1.05rem - 11px)!important}
+  html body #updates .tl2-list.fishbone li.yr span{position:relative;z-index:2}
+}
+/* Phone/tablet Update: horizontal swipe (flat list: year pills and events are siblings, so nothing can overlap) */
+@media (max-width:900px){
+  html body #updates .tl2-list.swipe{display:block!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;margin:0 -16px!important;padding:.3rem 16px .9rem!important;scroll-padding-inline:16px}
+  html body #updates .tl2-list.swipe ol{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start;gap:0!important;list-style:none;margin:0!important;padding:0!important;border:0!important;width:max-content!important;position:relative}
+  html body #updates .tl2-list.swipe ol::before{content:none!important;display:none!important}
+  html body #updates .tl2-list.swipe li{position:relative!important;flex:none!important;margin:0!important;scroll-snap-align:start;z-index:auto}
+  html body #updates .tl2-list.swipe li.ev{width:clamp(190px,58vw,260px)!important;padding:2.1rem .35rem 0!important;display:block!important}
+  html body #updates .tl2-list.swipe li.yr{width:auto!important;padding:0 .5rem!important;display:block!important}
+  /* the line: one segment per item, all at the same height */
+  html body #updates .tl2-list.swipe li::after{content:""!important;position:absolute!important;left:0!important;right:0!important;top:12px!important;width:auto!important;height:3px!important;background:var(--c-mist)!important;transform:none!important;z-index:0!important;bottom:auto!important}
+  html body #updates .tl2-list.swipe li:last-child::after{right:50%!important}
+  html body #updates .tl2-list.swipe li.yr span{position:relative;z-index:2;display:inline-block;background:var(--c-deep);color:#fff;font-weight:800;font-size:.9rem;line-height:1.5;padding:.15rem .8rem;border-radius:999px;margin-top:1px}
+  html body #updates .tl2-list.swipe li.yr:not(:first-child) span{background:var(--c-blue)}
+  /* dot */
+  html body #updates .tl2-list.swipe li.ev::before{content:""!important;position:absolute!important;left:1.1rem!important;right:auto!important;top:5px!important;width:17px!important;height:17px!important;border-radius:50%;background:#fff!important;border:3px solid var(--c-blue)!important;box-sizing:border-box;z-index:2;transform:none!important}
+  html body #updates .tl2-list.swipe .card{background:var(--c-tint,#eef2fa);border-radius:14px;padding:.75rem .9rem;text-align:left;font-size:.92rem;line-height:1.4;min-height:6.2rem}
+  html body #updates .tl2-list.swipe .card time{display:block;font-weight:800;color:var(--c-blue);font-size:.85rem;margin:0 0 .15rem;padding:0}
+  html body #updates .tl2-list.swipe .card strong{display:block;color:var(--c-charcoal);font-size:.98rem;line-height:1.3;margin:0 0 .2rem}
+  html body #updates .tl2-list.swipe .card span{font-size:.88rem;color:var(--c-charcoal)}
+  html body #updates .tl2-hint{display:block!important;font-size:.8rem;color:var(--c-blue);margin:.1rem 0 0;text-align:right}
+}
+
+/* Full-screen Update: same swipe timeline as phones (wider cards, arrow buttons) */
+@media (min-width:901px){
+  html body #updates .tl2{display:none!important}
+
+  html body #updates .tl2-list.swipe{display:block!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;margin:0 -16px!important;padding:.3rem 16px .9rem!important;scroll-padding-inline:16px}
+  html body #updates .tl2-list.swipe ol{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start;gap:0!important;list-style:none;margin:0!important;padding:0!important;border:0!important;width:max-content!important;position:relative}
+  html body #updates .tl2-list.swipe ol::before{content:none!important;display:none!important}
+  html body #updates .tl2-list.swipe li{position:relative!important;flex:none!important;margin:0!important;scroll-snap-align:start;z-index:auto}
+  html body #updates .tl2-list.swipe li.ev{width:clamp(190px,58vw,260px)!important;padding:2.1rem .35rem 0!important;display:block!important}
+  html body #updates .tl2-list.swipe li.yr{width:auto!important;padding:0 .5rem!important;display:block!important}
+  /* the line: one segment per item, all at the same height */
+  html body #updates .tl2-list.swipe li::after{content:""!important;position:absolute!important;left:0!important;right:0!important;top:12px!important;width:auto!important;height:3px!important;background:var(--c-mist)!important;transform:none!important;z-index:0!important;bottom:auto!important}
+  html body #updates .tl2-list.swipe li:last-child::after{right:50%!important}
+  html body #updates .tl2-list.swipe li.yr span{position:relative;z-index:2;display:inline-block;background:var(--c-deep);color:#fff;font-weight:800;font-size:.9rem;line-height:1.5;padding:.15rem .8rem;border-radius:999px;margin-top:1px}
+  html body #updates .tl2-list.swipe li.yr:not(:first-child) span{background:var(--c-blue)}
+  /* dot */
+  html body #updates .tl2-list.swipe li.ev::before{content:""!important;position:absolute!important;left:1.1rem!important;right:auto!important;top:5px!important;width:17px!important;height:17px!important;border-radius:50%;background:#fff!important;border:3px solid var(--c-blue)!important;box-sizing:border-box;z-index:2;transform:none!important}
+  html body #updates .tl2-list.swipe .card{background:var(--c-tint,#eef2fa);border-radius:14px;padding:.75rem .9rem;text-align:left;font-size:.92rem;line-height:1.4;min-height:6.2rem}
+  html body #updates .tl2-list.swipe .card time{display:block;font-weight:800;color:var(--c-blue);font-size:.85rem;margin:0 0 .15rem;padding:0}
+  html body #updates .tl2-list.swipe .card strong{display:block;color:var(--c-charcoal);font-size:.98rem;line-height:1.3;margin:0 0 .2rem}
+  html body #updates .tl2-list.swipe .card span{font-size:.88rem;color:var(--c-charcoal)}
+  html body #updates .tl2-hint{display:block!important;font-size:.8rem;color:var(--c-blue);margin:.1rem 0 0;text-align:right}
+
+  html body #updates .tl2-list.swipe{margin:0!important;padding:.3rem 0 1rem!important;scroll-padding-inline:0;scrollbar-width:thin}
+  html body #updates .tl2-list.swipe li.ev{width:300px!important}
+  html body #updates .tl2-list.swipe .card{min-height:6.6rem}
+  html body #updates .tl2-nav{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-top:.2rem}
+  html body #updates .tl2-nav .tl2-hint{margin:0 .4rem 0 0!important}
+  html body #updates .tl2-nav button{width:38px;height:38px;border-radius:50%;border:0;background:var(--c-deep);color:#fff;font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
+  html body #updates .tl2-nav button:hover{background:var(--c-blue)}
+  html body #updates .tl2-nav button:disabled{background:var(--c-mist);cursor:default}
+}
+@media (max-width:900px){html body #updates .tl2-nav{display:block}html body #updates .tl2-nav button{display:none}}
+html body #aceg .aceg-banner-stripes .stripes-credit{left:auto!important;right:.6rem!important;transform:none!important;bottom:.5rem!important;font-size:.62rem!important}
+@media (max-width:760px){html body #aceg .aceg-banner-stripes .stripes-credit{font-size:.58rem!important;right:.45rem!important;bottom:.35rem!important}}
+/* Swipe timeline with the deep-blue bar (all screen sizes) */
+html body #updates .tl2-list.swipe li::after{top:0!important;height:30px!important;background:var(--c-deep)!important}
+html body #updates .tl2-list.swipe li:first-child::after{border-radius:15px 0 0 15px}
+html body #updates .tl2-list.swipe li:last-child::after{right:0!important;border-radius:0 15px 15px 0}
+html body #updates .tl2-list.swipe li.ev{padding-top:2.6rem!important}
+html body #updates .tl2-list.swipe li.ev::before{top:7px!important;width:16px!important;height:16px!important;background:var(--c-deep)!important;border:3px solid #fff!important}
+html body #updates .tl2-list.swipe li.ev .card{position:relative}
+html body #updates .tl2-list.swipe li.ev .card::before{content:"";position:absolute;left:calc(1.1rem - .35rem + 6.5px);top:calc(-2.6rem + 30px);width:2px;height:calc(2.6rem - 30px);background:var(--c-deep)}
+html body #updates .tl2-list.swipe li.yr{padding:3px .6rem 0!important}
+html body #updates .tl2-list.swipe li.yr span{background:#fff!important;color:var(--c-deep)!important;font-size:.85rem!important;padding:.05rem .75rem!important;line-height:1.5}
+html body #updates .tl2-list.swipe li.yr:not(:first-child) span{color:var(--c-blue)!important}
+@media (min-width:901px){html body #updates .tl2-list.swipe li.yr{padding-top:3px!important}}
+/* Final: the original blue-bar timeline on every screen; on phones/tablets it scrolls sideways */
+html body #updates .tl2-list,html body #updates .tl2-list.swipe{display:none!important}
+html body #updates .tl2{display:block!important}
+html body #updates .tl2-nav{display:none!important}
+@media (max-width:900px){
+  html body #updates .tl2-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px .6rem;scrollbar-width:thin}
+  html body #updates .tl2-scroll .tl2{width:1100px!important;min-width:1100px!important;max-width:none!important}
+  html body #updates .tl2-nav{display:block!important}
+  html body #updates .tl2-nav button{display:none!important}
+}
+/* Research highlights on big screens: centre slide with smaller previous/next on each side */
+@media (min-width:901px){
+  html body #research .rshow .slides{aspect-ratio:2.9/1!important;background:var(--c-tint,#eef2fa)!important;overflow:hidden}
+  html body #research .rshow .slide{inset:auto!important;top:5%!important;height:90%!important;width:58%!important;left:21%!important;opacity:0;transform:scale(.6);transition:transform .6s ease,opacity .6s ease!important;z-index:0}
+  html body #research .rshow .slide .frame{background:#fff;border-radius:14px;border:1px solid var(--c-mist);padding:12px}
+  html body #research .rshow .slide.on{opacity:1;transform:none;z-index:2;box-shadow:0 10px 30px rgba(9,12,155,.15);border-radius:14px}
+  html body #research .rshow .slide.prev,html body #research .rshow .slide.next{opacity:.55;pointer-events:auto;cursor:pointer;z-index:1}
+  html body #research .rshow .slide.prev{transform:translateX(-68%) scale(.7)}
+  html body #research .rshow .slide.next{transform:translateX(68%) scale(.7)}
+  html body #research .rshow .slide.prev:hover,html body #research .rshow .slide.next:hover{opacity:.8}
+}
+/* ACEG Lab section: warming stripes as the background */
+html body section#aceg.band{background:url(images/aceg/warming-stripes.png) center/100% 100% no-repeat!important}
+html body #aceg > .wrap > h2{display:inline-block;background:#fff;border-radius:999px;padding:.25rem 1.2rem;color:var(--c-deep)!important;margin-bottom:1rem}
+html body #aceg .aceg-box{box-shadow:0 12px 36px rgba(0,0,0,.18)}
+html body section#aceg h2.h-ink{display:inline-block!important;background:#fff!important;border-radius:999px!important;padding:.2rem 1.2rem!important;color:var(--c-deep)!important;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+/* ACEG Lab: see-through (faded) warming stripes behind the section */
+html body section#aceg.band{background:linear-gradient(rgba(255,255,255,.68),rgba(255,255,255,.68)),url(images/aceg/warming-stripes.png) center/100% 100% no-repeat!important}
+html body section#aceg h2.h-ink{display:block!important;background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+html body #aceg .aceg-box{box-shadow:0 10px 30px rgba(9,12,155,.12)}
+/* ACEG Lab: full logo with descriptor as the section heading; short logo inside the box */
+html body section#aceg h2.aceg-head{margin:0 0 1.4rem!important}
+html body section#aceg h2.aceg-head img{display:block;width:min(620px,100%);height:auto}
+html body #aceg .aceg-banner-logo img{width:100%!important;max-width:520px!important}
+@media (max-width:760px){html body section#aceg h2.aceg-head img{width:100%}html body #aceg .aceg-banner-logo img{max-width:300px!important}}
+/* Research highlights: deep-blue background inside the box */
+html body #research .rshow .slides{background:var(--c-deep)!important}
+html body #research .rshow .frame{background:var(--c-deep)}
+@media (min-width:901px){html body #research .rshow .slides{background:radial-gradient(ellipse at center,#1a22b8 0%,var(--c-deep) 70%)!important}html body #research .rshow .slide .frame{background:#fff!important;border-color:rgba(255,255,255,.4)!important}html body #research .rshow .slide.prev,html body #research .rshow .slide.next{opacity:.45}html body #research .rshow .slide.on{box-shadow:0 14px 40px rgba(0,0,0,.35)}}
+@media (max-width:900px){html body #research .rshow .frame img{background:#fff;border-radius:8px}}
+/* Research highlights: blue section background, white inside the slideshow box */
+html body section#research{background:var(--c-deep)!important}
+html body section#research h2.h-ink{color:#fff!important}
+html body #research .rshow{border-color:rgba(255,255,255,.25)!important;box-shadow:0 14px 40px rgba(0,0,0,.25)!important}
+html body #research .rshow .slides,html body #research .rshow .frame{background:#fff!important}
+@media (min-width:901px){
+  html body #research .rshow .slides{background:#fff!important}
+  html body #research .rshow .slide .frame{border-color:var(--c-mist)!important}
+  html body #research .rshow .slide.on{box-shadow:0 10px 30px rgba(9,12,155,.18)}
+  html body #research .rshow .slide.prev,html body #research .rshow .slide.next{opacity:.5}
+}
