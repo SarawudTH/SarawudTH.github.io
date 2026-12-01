@@ -976,3 +976,42 @@ html body #affiliations .logos .adv-mini img{height:23px!important}
   html body #updates .tl2-hint{display:block;font-size:.8rem;color:var(--c-blue);margin:.2rem 0 0;text-align:right}
 }
 .tl2-hint{display:none}
+/* Affiliation logos: own panel below the profile, one line */
+html body #affiliations .wrap{flex-direction:column!important;align-items:stretch!important;gap:1.4rem!important}
+html body #affiliations .profile{border-bottom:0!important;padding-bottom:0!important}
+html body #affiliations .logos{flex:none!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:center!important;gap:2.2rem!important;background:var(--c-white);border:1px solid var(--c-mist);border-radius:16px;padding:1.1rem 1.6rem}
+html body #affiliations .logo-row{display:contents}
+html body #affiliations .logos .aceg-logo{padding-left:2.2rem;border-left:1px solid var(--c-mist)}
+html body #affiliations .logos .logo-row.inst img{height:42px!important}
+html body #affiliations .logos .logo-row.inst img.wide{height:17px!important}
+html body #affiliations .logos .aceg-logo img{height:24px!important}
+html body #affiliations .logos .adv-mini img{height:23px!important}
+@media (max-width:1100px){html body #affiliations .logos{gap:1.4rem!important;padding:1rem}html body #affiliations .logos .aceg-logo{padding-left:1.4rem}html body #affiliations .logos .logo-row.inst img{height:34px!important}html body #affiliations .logos .logo-row.inst img.wide{height:14px!important}html body #affiliations .logos .aceg-logo img{height:20px!important}html body #affiliations .logos .adv-mini img{height:19px!important}}
+@media (max-width:760px){html body #affiliations .logos{flex-wrap:wrap;gap:.9rem 1.3rem!important}html body #affiliations .logos .aceg-logo{border-left:0;padding-left:0}html body #affiliations .logo-row{display:flex;justify-content:center;align-items:center;gap:1.1rem;width:100%}}
+@media (max-width:620px){html body #affiliations .logos .logo-row.inst img{height:28px!important}html body #affiliations .logos .logo-row.inst img.wide{height:11px!important}html body #affiliations .logos .aceg-logo img{height:18px!important}html body #affiliations .logos .adv-mini img{height:17px!important}}
+/* Wide layout: homepage content up to 1440px; nav matches on every page */
+html body nav .wrap{max-width:1440px!important;padding-inline:clamp(16px,3vw,40px)!important}
+html body.home .wrap{max-width:1440px!important;padding-inline:clamp(16px,3vw,40px)!important}
+html body.home footer .wrap{max-width:1440px!important}
+html body.home .hero-tag{max-width:62rem;margin-inline:auto}
+html body.home .hero-logo img{width:100%!important;max-width:1360px!important}
+html body.home .hero-logo{margin-bottom:1.8rem}
+/* Quick-link icons beside the name (large screens only) */
+html body #affiliations .profile{display:flex;align-items:center}
+.pf-links{display:none}
+@media (min-width:901px){
+  html body #affiliations .pf-links{display:flex;gap:.8rem;margin-left:auto;align-self:center}
+  html body #affiliations .pf-links a{display:flex;flex-direction:column;align-items:center;gap:.45rem;width:84px;padding:.8rem .3rem .7rem;border:1px solid var(--c-mist);border-radius:14px;background:var(--c-white);color:var(--c-deep)!important;text-decoration:none!important;font-size:.8rem;font-weight:700;transition:background .2s,transform .2s,border-color .2s}
+  html body #affiliations .pf-links a i{font-size:1.35rem;color:var(--c-blue)}
+  html body #affiliations .pf-links a:hover{background:var(--c-box,#edf1f9);border-color:var(--c-blue);transform:translateY(-2px);opacity:1}
+}
+@media (min-width:901px) and (max-width:1100px){html body #affiliations .pf-links{gap:.5rem}html body #affiliations .pf-links a{width:70px;font-size:.72rem}}
+@media (min-width:901px){html body #affiliations .cv-box{display:none!important}}
+@media (min-width:901px){
+  html body #affiliations .pf-links a{background:var(--c-deep)!important;border-color:var(--c-deep)!important;color:#fff!important}
+  html body #affiliations .pf-links a i,html body #affiliations .pf-links a svg{color:#fff!important}
+  html body #affiliations .pf-links a:hover{background:var(--c-blue)!important;border-color:var(--c-blue)!important}
+}
+@media (min-width:901px) and (max-width:1180px){html body #affiliations .pf-links{gap:.4rem}html body #affiliations .pf-links a{width:auto;min-width:56px;padding:.65rem .55rem .55rem;font-size:.7rem}}
+html body #affiliations .pf-links{flex-shrink:0}
+html body #affiliations .pf-text{min-width:0}
