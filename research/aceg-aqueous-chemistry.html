@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aqueous Chemistry · ACEG Lab · Sarawud Saleesongsom</title>
+<meta name="description" content="ACEG Lab theme — Aqueous Chemistry: Aerosol water, acidity, aqueous-phase reactions and chemical kinetics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230000cd'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='26' font-weight='700' fill='white'%3ESS%3C/text%3E%3C/svg%3E">
+<style>.fsocial{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .9rem}.fsocial a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#dce9f7;border-bottom:1px solid rgba(255,255,255,.25);font-size:1rem;transition:background .2s,color .2s}.fsocial a:hover{background:#fff;color:#0b5fb8}.fsocial svg{width:1em;height:1em}
+
+:root{--bg:#ffffff;--bg2:#f1f7fd;--surface:#ffffff;--fg:#0f2440;--muted:#4f6886;--line:#d3e2f2;--sky:#5aa9f0;--ocean:#0b5fb8;--land:#2f8f6b;
+--font-display:"Sora","Helvetica Neue",Arial,sans-serif;--font-body:"Manrope","Helvetica Neue",Arial,sans-serif;--font-mono:"JetBrains Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65}
+a{color:var(--ocean);text-decoration:none;border-bottom:1px solid transparent}a:hover{border-bottom-color:currentColor}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+.wrap{max-width:900px;margin:0 auto;padding-inline:24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:.65rem}
+nav .brand{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--fg);margin-right:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.2rem .85rem;flex-wrap:wrap;font-size:.74rem}
+nav ul a{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-family:var(--font-mono)}nav ul a:hover{color:var(--ocean)}
+header{background:linear-gradient(180deg,#1a63c4 0%,#3d8fe3 55%,#cfe6fa 100%);color:#fff}
+header .wrap{padding-block:3rem 2.6rem}
+.crumb{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.crumb a{color:#e4f0fb}.crumb a:hover{color:#fff}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:.6rem}
+.short{font-family:var(--font-mono);font-size:.8rem;color:#e4f0fb;margin-bottom:.9rem}
+.lead{font-size:1.12rem;color:#f2f8ff;max-width:44rem;margin:0}
+main .wrap{padding-block:2.4rem 3rem}
+section{margin-bottom:2.2rem}
+h2{font-size:1.35rem;margin-bottom:.7rem;color:var(--ocean)}
+h2::after{content:"";display:block;height:1px;margin-top:.5rem;background:linear-gradient(90deg,var(--ocean),transparent)}
+ul.aims{margin:0;padding-left:1.2rem}ul.aims li{margin-bottom:.5rem}
+.tools{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem}
+.pub{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.pub li{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.93rem}
+.pub .doi{font-family:var(--font-mono);font-size:.76rem}
+.pub .status{display:inline-block;font-size:.7rem;font-family:var(--font-mono);color:var(--land);border:1px solid currentColor;border-radius:4px;padding:0 .4rem;margin-left:.3rem;vertical-align:1px}
+.people{color:var(--muted);font-size:.93rem}
+.more{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.more a{font-size:.85rem;padding:.45rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+.more a:hover{border-color:var(--ocean)}
+.figs{display:grid;gap:1.2rem}
+.fig{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .9rem;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(90deg,var(--ocean),var(--sky));color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;font-size:.9rem;border-bottom:0}
+.btn:hover{filter:brightness(1.08)}
+.btn svg,.btn i{width:1.1em;height:1.1em}
+footer{background:#1f3a24;color:#cfe3c9}footer .wrap{padding-block:1.4rem 2rem;font-size:.8rem;font-family:var(--font-mono)}
+
+.fig{margin:1.2rem 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .9rem;border-top:1px solid var(--line)}
+.pub{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.pub li{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.93rem}
+.pub .doi{font-family:var(--font-mono);font-size:.76rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:1rem 1.1rem;color:var(--fg);border-bottom:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--sky);box-shadow:0 8px 30px rgba(11,95,184,.10)}
+.card h3{color:var(--ocean);font-size:1.05rem;margin-bottom:.35rem}
+.card p{font-size:.9rem;color:var(--muted);margin:0}
+.card .more{color:var(--ocean);font-weight:600;font-size:.85rem;margin-top:.5rem;display:block}
+.soon{font-size:.88rem;color:var(--muted);margin-top:1rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="../index.html">S. Saleesongsom</a>
+    <div class="nav-ids"><a href="https://scholar.google.com/citations?user=_fHVgooAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a><a href="https://orcid.org/0000-0002-0243-238X" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a><a href="https://www.researchgate.net/profile/Sarawud-Saleesongsom" aria-label="ResearchGate" title="ResearchGate"><i class="fa-brands fa-researchgate" aria-hidden="true"></i></a><a href="https://github.com/SarawudTH" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/sarawud-saleesongsom/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a><a href="https://www.youtube.com/@EnvGeoChemTeachingCorner" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="../contact.html" aria-label="Contact me" title="Contact me"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-t">Menu</span></button>
+    <ul id="site-menu" class="site-menu mega"><li class="grp"><button type="button" class="grp-t" aria-expanded="false">About me<span class="chev" aria-hidden="true"></span></button><ul class="drop"><li><a href="../index.html">Home</a></li><li><a href="../cv.html">CV</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../news.html">News</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../outreach.html">Outreach</a></li></ul></li><li class="grp cur"><button type="button" class="grp-t" aria-expanded="false">ACEG Lab<span class="chev" aria-hidden="true"></span></button><ul class="drop"><li><a href="../index.html#aceg">ACEG Lab overview</a></li><li><a href="../research/aceg-atmosphere-aerosol.html">Atmosphere &amp; Aerosol</a></li><li><a href="../research/aceg-aqueous-chemistry.html" aria-current="page">Aqueous Chemistry</a></li><li><a href="../research/aceg-environmental-geochemistry.html">Environmental Geochemistry</a></li><li><a href="../research/aceg-climate-science.html">Climate Science</a></li><li><a href="../research/aceg-methodologies.html">Cross-cutting Methodologies</a></li><li><a href="../research.html">All research projects</a></li></ul></li><li class="grp"><button type="button" class="grp-t" aria-expanded="false">ACEG Advisory Co.<span class="chev" aria-hidden="true"></span></button><ul class="drop"><li><a href="../teaching.html">About ACEG Advisory Co.</a></li><li><a href="../teaching.html#services">ESG Consulting <em class="dsoon">Coming soon</em></a></li><li><a href="../mentoring.html">Research Mentoring</a></li></ul></li><li class="grp-contact"><a class="nav-contact" href="../contact.html">Contact</a></li></ul>
+</div></nav>
+<header><div class="wrap">
+<div class="crumb"><a href="../index.html#aceg">← ACEG Lab</a></div>
+<div class="theme-hero"><img src="../images/aceg/icon-drop.png" alt="" width="260"><div>
+<h1>Aqueous Chemistry</h1>
+<div class="short">ACEG Lab research theme · Atmospheric Chemistry and Environmental Geochemistry</div>
+<p class="lead">Aerosol water, acidity, aqueous-phase reactions and chemical kinetics.</p>
+</div></div>
+</div></header>
+<main><div class="wrap">
+<section><h2>Projects and posts in this theme</h2><div class="cards"><a class="card" href="aerosol-acidity-haze.html"><h3>Aerosol acidity and liquid water during biomass-burning haze</h3><p>How acidic are the particles in Northern Thailand's dry-season haze, how much water do they hold, and do our thermodynamic models get the answer right?</p></a><a class="card" href="negative-ph.html"><h3>Negative pH &amp; Nonideal Aqueous Solutions</h3><p>Polluted air and acid mine drainage produce solutions far more acidic and concentrated than a standard pH electrode, or ideal-solution chemistry, is designed for. This theme is about measuring pH reliably below zero and describing how concentrated, nonideal solutions behave, then using that capability to study chemistry at extreme acidity.</p></a><a class="card" href="fe2-oxidation-kinetics.html"><h3>Fe(II) oxidation kinetics across pH and temperature</h3><p>A rate law for the oxidation of ferrous iron by oxygen that works from strongly acidic, sulphate-rich solutions to near-neutral water, and across the temperatures found in the atmosphere.</p></a></div></section>
+<section><h2>Other ACEG Lab themes</h2><div class="more"><a href="aceg-atmosphere-aerosol.html">Atmosphere &amp; Aerosol</a><a href="aceg-environmental-geochemistry.html">Environmental Geochemistry</a><a href="aceg-climate-science.html">Climate Science</a><a href="aceg-methodologies.html">Cross-cutting Methodologies</a><a href="../teaching.html">ACEG Advisory Co.</a></div></section>
+</div></main>
+<footer><div class="wrap"><div class="fsocial"><a href="https://scholar.google.com/citations?user=_fHVgooAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a><a href="https://orcid.org/0000-0002-0243-238X" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a><a href="https://www.researchgate.net/profile/Sarawud-Saleesongsom" aria-label="ResearchGate" title="ResearchGate"><i class="fa-brands fa-researchgate" aria-hidden="true"></i></a><a href="https://github.com/SarawudTH" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/sarawud-saleesongsom/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a><a href="https://www.youtube.com/@EnvGeoChemTeachingCorner" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="../contact.html" aria-label="Contact me" title="Contact me"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div>© 2026 Sarawud Saleesongsom · <a href="../index.html" style="color:#dce9f7">sarawudsaleesongsom.com</a></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
+<script data-goatcounter="https://sarawudth.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../theme.css">
+<script>/*menuToggle*/(function(){var b=document.querySelector(".menu-btn"),m=document.getElementById("site-menu");if(!b||!m)return;function set(o){b.setAttribute("aria-expanded",o);m.classList.toggle("open",o);}b.addEventListener("click",function(e){e.stopPropagation();set(b.getAttribute("aria-expanded")!=="true");});document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();</script>
+<script>/*megaMenu*/(function(){document.querySelectorAll(".mega .grp-t").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var li=b.parentNode,o=!li.classList.contains("open");document.querySelectorAll(".mega .grp.open").forEach(function(x){if(x!==li){x.classList.remove("open");x.querySelector(".grp-t").setAttribute("aria-expanded","false")}});li.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(e){if(!e.target.closest(".mega"))document.querySelectorAll(".mega .grp.open").forEach(function(x){x.classList.remove("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".mega .grp.open").forEach(function(x){x.classList.remove("open")})})})();</script>
+</body>
+</html>
