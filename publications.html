@@ -318,7 +318,9 @@ main.page{min-height:70vh}
 <nav>
   <div class="wrap">
     <a class="brand" href="index.html">S. Saleesongsom</a>
-    <ul><li><a href="index.html">Home</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html" aria-current="page">Publications</a></li><li><a href="cv.html">CV</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="outreach.html">Outreach</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-ids"><a href="https://scholar.google.com/citations?user=_fHVgooAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a><a href="https://orcid.org/0000-0002-0243-238X" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a><a href="https://www.researchgate.net/profile/Sarawud-Saleesongsom" aria-label="ResearchGate" title="ResearchGate"><i class="fa-brands fa-researchgate" aria-hidden="true"></i></a><a href="https://github.com/SarawudTH" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/sarawud-saleesongsom/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a><a href="https://www.youtube.com/@EnvGeoChemTeachingCorner" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="contact.html" aria-label="Contact me" title="Contact me"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-t">Menu</span></button>
+    <ul id="site-menu" class="site-menu"><li><a href="index.html">Home</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html" aria-current="page">Publications</a></li><li><a href="cv.html">CV</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="outreach.html">Outreach</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
   </div>
 </nav>
 <main class="page">
@@ -408,5 +410,6 @@ Array.prototype.forEach.call(document.querySelectorAll('button.copy'),function(b
 <script>(function(){if(!document.body.classList.contains('force-night'))return;var s=function(){window.__night=1};s();window.addEventListener('scroll',s,{passive:true});})();</script>
 <script data-goatcounter="https://sarawudth.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="theme.css">
+<script>/*menuToggle*/(function(){var b=document.querySelector(".menu-btn"),m=document.getElementById("site-menu");if(!b||!m)return;function set(o){b.setAttribute("aria-expanded",o);m.classList.toggle("open",o);}b.addEventListener("click",function(e){e.stopPropagation();set(b.getAttribute("aria-expanded")!=="true");});document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();</script>
 </body>
 </html>

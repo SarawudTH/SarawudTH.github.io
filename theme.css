@@ -617,3 +617,167 @@ body>section,main>section{border-top:0!important}
 @media (max-width:1100px){.bgcard{grid-template-columns:1fr!important}.bg-photo{max-width:560px}}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 .hero-tag{max-width:none!important}
+
+/* ACEG Lab: large logo above the name, small logo in the affiliations strip */
+.pc-aceg{display:block;width:min(520px,100%);height:auto;margin:0 0 .7rem;filter:drop-shadow(0 0 12px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.9))}
+#affiliations .aceg-logo img{height:34px;width:auto;display:block}
+@media (max-width:760px){.pc-aceg{width:100%;max-width:320px}}
+@media (max-width:620px){#affiliations .aceg-logo img{height:24px}}
+
+/* Hero: blue-panel ACEG Lab logo replaces the heading text */
+.hero-logo{margin:0 0 1.2rem}
+.hero-logo img{display:block;width:min(700px,100%);height:auto;border-radius:12px;box-shadow:0 12px 34px rgba(9,12,155,.3)}
+
+/* Top bar: name on the left, Menu button opening a drop-down of pages */
+nav{position:sticky;top:0;z-index:20}
+nav .wrap{flex-wrap:nowrap!important;justify-content:space-between;position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:.6rem;background:transparent;border:2px solid rgba(255,255,255,.7);color:var(--c-white);font:inherit;font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;cursor:pointer}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--c-white);color:var(--c-deep)}
+.menu-btn .bars{display:grid;gap:4px}
+.menu-btn .bars i{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+nav ul.site-menu{display:none!important;position:absolute;right:24px;top:calc(100% + 8px);flex-direction:column;gap:0!important;min-width:230px;background:var(--c-white);border-radius:14px;box-shadow:0 18px 40px rgba(9,12,155,.25);padding:.5rem;margin:0;list-style:none}
+nav ul.site-menu.open{display:flex!important}
+nav ul.site-menu li{margin:0}
+nav ul.site-menu a{display:block;color:var(--c-deep)!important;padding:.65rem .9rem!important;border-radius:9px;border-bottom:0!important;font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;font-weight:600}
+nav ul.site-menu a:hover,nav ul.site-menu a[aria-current]{background:var(--c-box,#edf1f9);opacity:1}
+@media (max-width:620px){.menu-btn .menu-t{display:none}.menu-btn{padding:.55rem .7rem}nav ul.site-menu{right:16px;left:16px;min-width:0}}
+
+/* Homepage top: solid deep blue instead of the cloud animation */
+body>header#home{background:var(--c-deep)!important;color:var(--c-white)!important}
+body>header#home::before{display:none!important}
+#sky{display:none!important}
+.hero-logo img{border-radius:0!important;box-shadow:none!important;width:min(720px,100%)!important;filter:none!important}
+header#home .hero-tag{color:var(--c-white)!important;text-shadow:none!important;opacity:.92}
+header#home .pc-id h1,header#home .pc-name{color:var(--c-white)!important;text-shadow:none!important}
+header#home .pc-role{color:var(--c-mist)!important;text-shadow:none!important}
+header#home .pc-photo img{border-color:var(--c-white)!important;box-shadow:0 8px 26px rgba(0,0,0,.3)!important}
+header#home .pc-top .links a{background:var(--c-white)!important;color:var(--c-deep)!important}
+header#home .pc-top .links a:hover{background:var(--c-mist)!important}
+nav{border-bottom:1px solid rgba(255,255,255,.15)!important}
+nav{border-bottom:0!important}
+/* Larger ACEG Lab logo on wide screens */
+.hero-logo img{width:min(1000px,100%)!important}
+@media (min-width:1200px){.hero-logo{margin-bottom:1.6rem}}
+/* Title on two lines on phones */
+@media (max-width:760px){.pc-role .sep{display:none}.pc-role .r1,.pc-role .r2{display:block}}
+/* Phones: photo + name side by side; title (two lines) and icons run full width underneath */
+@media (max-width:760px){
+  .pcard{grid-template-columns:auto 1fr!important;grid-template-rows:auto auto auto!important;row-gap:.8rem!important;align-items:center!important}
+  .pc-main,.pc-top,.pc-id{display:contents!important}
+  .pc-photo{grid-column:1!important;grid-row:1!important}
+  header#home .pc-id h1{grid-column:2;grid-row:1;align-self:center}
+  .pc-role{grid-column:1 / -1;grid-row:2;margin:0!important;font-size:1.05rem}
+  header#home .pc-top .links{grid-column:1 / -1;grid-row:3;justify-content:flex-start!important;flex-wrap:wrap!important;gap:.45rem!important}
+  header#home .pc-top .links a{width:36px!important;height:36px!important}
+}
+/* Phones: smaller two-line title sits under the name, beside the photo */
+@media (max-width:760px){
+  .pcard{grid-template-rows:auto auto auto!important;column-gap:.9rem!important;row-gap:.25rem!important}
+  .pc-photo{grid-row:1 / span 2!important;align-self:center}
+  .pc-photo img{width:104px!important;height:104px!important}
+  header#home .pc-id h1{grid-column:2;grid-row:1;align-self:end;margin:0!important;font-size:1.15rem!important;line-height:1.2}
+  .pc-role{grid-column:2!important;grid-row:2!important;align-self:start;font-size:.8rem!important;line-height:1.4!important;margin:.2rem 0 0!important}
+  .pc-role .r1,.pc-role .r2{white-space:nowrap}
+  header#home .pc-top .links{grid-row:3!important;margin-top:.8rem!important}
+}
+@media (max-width:370px){.pc-role{font-size:.74rem!important}.pc-photo img{width:92px!important;height:92px!important}}
+@media (max-width:410px){.pc-role{font-size:.75rem!important}.pc-photo img{width:94px!important;height:94px!important}.pcard{column-gap:.75rem!important}}
+@media (max-width:370px){.pc-role{font-size:.7rem!important}.pc-photo img{width:82px!important;height:82px!important}header#home .pc-id h1{font-size:1.05rem!important}}
+
+/* ===== Top bar: name + ID icons + Menu ===== */
+nav .wrap{gap:1rem!important}
+nav .brand{margin-right:0!important;white-space:nowrap}
+.nav-ids{display:flex;gap:.4rem;margin-right:auto;align-items:center}
+.nav-ids a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--c-white)!important;border:0!important;text-decoration:none!important;transition:background .2s,color .2s}
+.nav-ids a:hover{background:var(--c-white);color:var(--c-deep)!important;opacity:1}
+.nav-ids svg,.nav-ids i{width:1.05em;height:1.05em;font-size:1rem}
+@media (max-width:900px){
+  nav .wrap{flex-wrap:wrap!important;row-gap:.6rem!important}
+  .nav-ids{order:3;flex-basis:100%;margin-right:0}
+  .menu-btn{margin-left:auto}
+}
+@media (max-width:620px){.nav-ids a{width:32px;height:32px}}
+
+/* ===== Hero: ACEG Lab logo + tagline only ===== */
+header#home .hero2{padding-bottom:3rem!important}
+header#home .hero-tag{margin-bottom:0!important}
+
+/* ===== White box: profile + affiliations ===== */
+#affiliations .wrap{padding-block:2rem 2rem!important}
+.profile{display:flex;align-items:center;gap:1.6rem;padding-bottom:1.6rem;margin-bottom:1.6rem;border-bottom:1px solid var(--c-mist)}
+.pf-photo img{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--c-white);box-shadow:0 8px 24px rgba(9,12,155,.2)}
+.pf-text h1{color:var(--c-deep)!important;font-size:clamp(1.3rem,3vw,2.1rem);font-weight:800;margin:0 0 .35rem;text-shadow:none!important;letter-spacing:-.02em}
+.pf-text .pc-role{color:var(--c-charcoal)!important;font-size:1.1rem;margin:0!important;font-weight:500}
+#affiliations .logos{justify-content:center!important}
+@media (max-width:760px){
+  .profile{gap:1rem;padding-bottom:1.2rem;margin-bottom:1.2rem}
+  .pf-photo img{width:96px;height:96px}
+  .pf-text h1{font-size:1.15rem}
+  .pf-text .pc-role{font-size:.8rem!important;line-height:1.4}
+  .pf-text .pc-role .sep{display:none}.pf-text .pc-role .r1,.pf-text .pc-role .r2{display:block;white-space:nowrap}
+}
+@media (max-width:370px){.pf-photo img{width:80px;height:80px}.pf-text .pc-role{font-size:.72rem!important}.pf-text h1{font-size:1.05rem}}
+.pf-photo{flex:0 0 auto}.pf-photo img{aspect-ratio:1/1;max-width:none}
+
+/* White box: profile on the left, smaller affiliation logos on the right */
+#affiliations .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2.5rem}
+#affiliations .profile{flex:1 1 auto;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+#affiliations .logos{flex:0 1 480px;justify-content:flex-end!important;gap:.9rem 1.5rem!important}
+#affiliations .logos img{height:40px!important}
+#affiliations .logos img.wide{height:16px!important}
+#affiliations .logos .aceg-logo img{height:22px!important}
+@media (max-width:1100px){
+  #affiliations .wrap{flex-direction:column;align-items:stretch}
+  #affiliations .profile{border-bottom:1px solid var(--c-mist)!important;padding-bottom:1.2rem!important}
+  #affiliations .logos{flex-basis:auto;justify-content:center!important}
+}
+@media (max-width:620px){#affiliations .logos img{height:34px!important}#affiliations .logos img.wide{height:14px!important}#affiliations .logos .aceg-logo img{height:20px!important}}
+/* Desktop: name on one line, title on two short lines */
+.pf-text h1{font-size:clamp(1.3rem,2.2vw,1.85rem)!important;white-space:nowrap}
+.pf-text .pc-role .sep{display:none}
+.pf-text .pc-role .r1,.pf-text .pc-role .r2{display:block}
+@media (max-width:760px){.pf-text h1{white-space:normal}}
+
+/* Blue boxes in "More about me" and "News" */
+html body #more .xcard,html body #news .ncard{background:var(--c-deep)!important;border:1px solid var(--c-deep)!important;color:var(--c-white)!important}
+html body #more .xcard strong,html body #more .xcard i,html body #more .xcard svg,html body #news .ncard strong{color:var(--c-white)!important}
+html body #more .xcard span,html body #news .ncard span{color:var(--c-mist)!important}
+html body #more .xcard:hover,html body #news .ncard:hover{background:var(--c-blue)!important;border-color:var(--c-blue)!important}
+html body #more .xcard:hover strong,html body #more .xcard:hover i,html body #more .xcard:hover svg,html body #news .ncard:hover strong{color:var(--c-white)!important}
+html body #more .xcard:hover span,html body #news .ncard:hover span{color:var(--c-white)!important}
+html body #news .ncard-media{background:var(--c-white)}
+
+/* News cards in the Imperial "feature" style: picture, underlined title on a white tab, plain text below */
+html body #news{background:var(--c-white)!important}
+html body #news .ncards{gap:2.2rem 2rem!important;grid-template-columns:repeat(4,1fr)!important}
+html body #news .ncard{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;gap:0!important;transform:none!important}
+html body #news .ncard-media{border-radius:0!important;aspect-ratio:16/10;background:var(--c-mist)}
+html body #news .ncard-media img,html body #news .ncard-media video{object-fit:cover}
+html body #news .ncard strong{position:relative;align-self:flex-start;max-width:92%;margin-top:-2.1rem;background:var(--c-white);padding:.45rem .9rem .3rem 0;color:var(--c-deep)!important;font-size:1.3rem;font-weight:800;line-height:1.25;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:5px;text-decoration-color:var(--c-deep)!important}
+html body #news .ncard span{color:var(--c-blue)!important;font-size:1.02rem;line-height:1.55;margin-top:.9rem}
+html body #news .ncard:hover{background:transparent!important}
+html body #news .ncard:hover strong{color:var(--c-blue)!important;text-decoration-color:var(--c-blue)!important}
+html body #news .ncard:hover span{color:var(--c-blue)!important}
+html body #news .ncard:hover .ncard-media img{transform:scale(1.03)}
+html body #news .ncard-media img{transition:transform .35s}
+@media (max-width:1100px){html body #news .ncards{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:620px){html body #news .ncards{grid-template-columns:1fr!important}html body #news .ncard strong{font-size:1.2rem}}
+html body section#news.band{background:var(--c-white)!important}
+@media (min-width:1101px){html body #news .ncard strong{font-size:1.12rem;margin-top:-1.9rem}}
+/* More about me: title-only blue boxes */
+html body #more .xcard{min-height:0!important;padding:1.4rem 1.4rem!important;flex-direction:row!important;align-items:center!important;gap:.9rem!important}
+html body #more .xcard i,html body #more .xcard svg{margin:0!important;font-size:1.5rem!important;width:1.5rem!important;height:1.5rem!important;flex:none}
+html body #more .xcard strong{font-size:1.25rem!important;line-height:1.2}
+/* News: light blue background, title under the picture (no tab, no underline), black description */
+html body section#news.band,html body #news{background:var(--c-tint)!important}
+html body #news .ncard strong{margin-top:.9rem!important;padding:0!important;background:transparent!important;max-width:none!important;text-decoration:none!important}
+html body #news .ncard span{color:#111!important;margin-top:.45rem!important}
+html body #news .ncard:hover strong{text-decoration:none!important}
+html body #news .ncard:hover span{color:#111!important}
+/* News pictures: whole image shown inside a white frame, no cropping */
+html body #news .ncard-media{background:var(--c-white)!important;aspect-ratio:4/3!important;padding:10px;display:flex;align-items:center;justify-content:center;border-radius:10px!important}
+html body #news .ncard-media img,html body #news .ncard-media video{object-fit:contain!important;width:100%!important;height:100%!important;background:transparent!important}
+html body #news .ncard:hover .ncard-media img{transform:none}
